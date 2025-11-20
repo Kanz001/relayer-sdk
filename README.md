@@ -35,6 +35,28 @@ pnpm add @zama-fhe/relayer-sdk
 
 This will download and install the fhevm Relayer SDK and its dependencies into your project.
 
+## 💻 Usage Example
+
+```ts
+import { Relayer } from "@zama-fhe/relayer-sdk";
+
+(async () => {
+  const relayer = new Relayer({
+    network: "testnet",
+    rpcUrl: "https://rpc.zama.ai",
+  });
+
+  const encryptedData = "0x…"; // Replace with FHE-encrypted payload
+  const tx = await relayer.sendTransaction({
+    to: "0xRecipientAddress",
+    data: encryptedData,
+    value: "0x0"
+  });
+
+  console.log("Sent tx:", tx.hash);
+})();
+
+
 ## Contributing
 
 There are two ways to contribute to the Relayer SDK:
